@@ -1,0 +1,9 @@
+en el config.ini en el host poner: ipv4 de la PC
+
+en el cmd cd C:/instalador, instalar las dependencias, pip install flask pyautogui pillow requests
+
+abrir puerto firewall: netsh advfirewall firewall add rule name="ServidorRemote5000" dir=in action=allow protocol=TCP localport=5000
+
+en la pc de server poner 0.0.0.0, en la cliente la ip de la pc server
+
+PYINSTALER .EXE: pyinstaller --onefile --noconsole server/client.py

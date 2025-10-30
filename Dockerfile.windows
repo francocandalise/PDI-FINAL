@@ -1,0 +1,20 @@
+# Imagen base Windows con Python
+FROM mcr.microsoft.com/windows/servercore:ltsc2022
+
+# 1. Instalar Python manualmente
+ADD https://www.python.org/ftp/python/3.12.6/python-3.12.6-amd64.exe C:\\python-installer.exe
+RUN C:\\python-installer.exe /quiet InstallAllUsers=1 PrependPath=1 Include_test=0 && del C:\\python-installer.exe
+
+# 2. Crear carpeta de la app
+WORKDIR C:\\app
+
+# 3. Copiar archivos del proyecto al contenedor
+COPY server.py C:\\app\\server.py
+COPY config.ini C:\\app\\config.ini
+COPY requirements.txt C:\\app\\requirements.txt
+
+# 4. Instalar dependencias
+RUN pip install --no-cache-dir -r C:\\app\\requirements.txt
+
+# 5. Comando default: levantar el server
+CMD ["python", "C:\\app\\server.py"]

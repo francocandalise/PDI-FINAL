@@ -1,0 +1,6 @@
+pillow
+pyautogui
+pynput
+flask
+opencv-python
+configparser
